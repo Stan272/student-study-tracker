@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>📚 Study Tracker</h1>
+    <p>Log your study sessions and stay on top of your goals</p>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>Log a Session</h2>
+      <input type="text" id="subject" placeholder="Subject (e.g. Python, Maths)" />
+      <input type="number" id="duration" placeholder="Duration in minutes" />
+      <input type="date" id="studyDate" />
+      <textarea id="studyNotes" placeholder="What did you cover?"></textarea>
+      <button onclick="logSession()">Save Session</button>
+    </section>
+
+    <section class="stats-section">
+      <h2>Your Stats</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span id="totalSessions">0</span>
+          <p>Total Sessions</p>
+        </div>
+        <div class="stat-card">
+          <span id="totalMinutes">0</span>
+          <p>Total Minutes</p>
+        </div>
+        <div class="stat-card">
+          <span id="totalSubjects">0</span>
+          <p>Subjects Studied</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="log-section">
+      <h2>Session Log</h2>
+      <div id="sessionLog"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
