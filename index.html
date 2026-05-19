@@ -2,48 +2,186 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Study Tracker</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <header>
-    <h1>📚 Study Tracker</h1>
-    <p>Log your study sessions and stay on top of your goals</p>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Learning dashboard</p>
+      <h1>Study Tracker</h1>
+      <p>Plan your study time, keep a durable log, and see progress by day, week, and subject.</p>
+    </div>
+    <div class="header-summary" aria-label="Today summary">
+      <span id="todayMinutes">0</span>
+      <small>minutes today</small>
+    </div>
   </header>
 
   <main>
-    <section class="form-section">
-      <h2>Log a Session</h2>
-      <input type="text" id="subject" placeholder="Subject (e.g. Python, Maths)" />
-      <input type="number" id="duration" placeholder="Duration in minutes" />
-      <input type="date" id="studyDate" />
-      <textarea id="studyNotes" placeholder="What did you cover?"></textarea>
-      <button onclick="logSession()">Save Session</button>
+    <section class="panel entry-panel">
+      <div class="section-heading">
+        <div>
+          <h2 id="formTitle">Log a Session</h2>
+          <p>Capture what you studied while the details are fresh.</p>
+        </div>
+        <button class="ghost-button hidden" type="button" id="cancelEditButton">Cancel edit</button>
+      </div>
+
+      <form id="sessionForm">
+        <input type="hidden" id="sessionId" />
+
+        <div class="form-grid">
+          <label>
+            Subject
+            <input type="text" id="subject" placeholder="Python, Maths, Biology" required />
+          </label>
+
+          <label>
+            Duration
+            <input type="number" id="duration" min="1" max="1440" placeholder="Minutes" required />
+          </label>
+
+          <label>
+            Date
+            <input type="date" id="studyDate" required />
+          </label>
+
+          <label>
+            Focus
+            <select id="mood">
+              <option value="focused">Focused</option>
+              <option value="steady">Steady</option>
+              <option value="tired">Tired</option>
+              <option value="distracted">Distracted</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Notes
+          <textarea id="studyNotes" placeholder="What did you cover? What should happen next?" required></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="saveButton">Save Session</button>
+          <p id="formMessage" role="status"></p>
+        </div>
+      </form>
     </section>
 
-    <section class="stats-section">
-      <h2>Your Stats</h2>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span id="totalSessions">0</span>
-          <p>Total Sessions</p>
+    <section class="dashboard-grid" aria-label="Study statistics">
+      <article class="stat-card">
+        <span id="totalSessions">0</span>
+        <p>Total sessions</p>
+      </article>
+      <article class="stat-card">
+        <span id="totalMinutes">0</span>
+        <p>Total minutes</p>
+      </article>
+      <article class="stat-card">
+        <span id="totalSubjects">0</span>
+        <p>Subjects</p>
+      </article>
+      <article class="stat-card">
+        <span id="currentStreak">0</span>
+        <p>Day streak</p>
+      </article>
+    </section>
+
+    <section class="panel goals-panel">
+      <div class="section-heading">
+        <div>
+          <h2>Goals</h2>
+          <p>Set targets and compare them with your actual study time.</p>
         </div>
-        <div class="stat-card">
-          <span id="totalMinutes">0</span>
-          <p>Total Minutes</p>
+      </div>
+
+      <form id="goalsForm" class="goals-form">
+        <label>
+          Daily goal
+          <input type="number" id="dailyGoal" min="0" max="1440" required />
+        </label>
+        <label>
+          Weekly goal
+          <input type="number" id="weeklyGoal" min="0" max="10080" required />
+        </label>
+        <button type="submit">Update Goals</button>
+      </form>
+
+      <div class="progress-grid">
+        <div>
+          <div class="progress-label">
+            <span>Today</span>
+            <strong id="dailyProgressText">0 / 0 min</strong>
+          </div>
+          <div class="progress-track"><span id="dailyProgressBar"></span></div>
         </div>
-        <div class="stat-card">
-          <span id="totalSubjects">0</span>
-          <p>Subjects Studied</p>
+        <div>
+          <div class="progress-label">
+            <span>This week</span>
+            <strong id="weeklyProgressText">0 / 0 min</strong>
+          </div>
+          <div class="progress-track"><span id="weeklyProgressBar"></span></div>
         </div>
       </div>
     </section>
 
-    <section class="log-section">
-      <h2>Session Log</h2>
-      <div id="sessionLog"></div>
+    <section class="content-grid">
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>Session Log</h2>
+            <p>Search, filter, edit, or remove saved sessions.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="searchInput" placeholder="Search subjects or notes" />
+          <select id="subjectFilter" aria-label="Filter by subject">
+            <option value="">All subjects</option>
+          </select>
+          <select id="sortSelect" aria-label="Sort sessions">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="longest">Longest first</option>
+          </select>
+        </div>
+
+        <div id="sessionLog" class="session-list"></div>
+      </section>
+
+      <aside class="panel insights-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Insights</h2>
+            <p>Quick patterns from your saved sessions.</p>
+          </div>
+        </div>
+
+        <div class="insight-list">
+          <div>
+            <span>Top subject</span>
+            <strong id="topSubject">No data</strong>
+          </div>
+          <div>
+            <span>Average session</span>
+            <strong id="averageSession">0 min</strong>
+          </div>
+          <div>
+            <span>This week</span>
+            <strong id="weekMinutes">0 min</strong>
+          </div>
+          <div>
+            <span>Best day</span>
+            <strong id="bestDay">No data</strong>
+          </div>
+        </div>
+
+        <h3>By Subject</h3>
+        <div id="subjectBreakdown" class="subject-breakdown"></div>
+      </aside>
     </section>
   </main>
 

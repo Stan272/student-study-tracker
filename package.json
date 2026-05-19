@@ -1,0 +1,17 @@
+{
+  "name": "study-tracker",
+  "version": "1.0.0",
+  "description": "A full-stack study tracker for logging study sessions, goals, and progress.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "study",
+    "tracker",
+    "productivity"
+  ],
+  "author": "",
+  "license": "MIT"
+}
